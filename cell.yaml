@@ -3,6 +3,9 @@
 # matched against and each profile's status per opportunity. The profile radar (GET /v1/profiles/{id}/radar,
 # POST /v1/radar) lives in src/life_radar/routes.py.
 cell: radar
+# GET /readyz: 200 when the API role reaches this cell's tables, 503 when not. It wakes a sleeping database, so
+# the uptime monitor stays on /health; only the weekly quality check asks it.
+database_readiness: true
 title: Life Radar
 extend: life_radar.routes:register
 resources:
